@@ -2,7 +2,7 @@
 import '../models/expense.dart';
 
 class GroqService {
-  static const String _apiKey = 'REDACTED_API_KEY';
+  static const String _baseUrl = 'https://api.groq.com/openai/v1/chat/completions';
   
   final Dio _dio;
 
