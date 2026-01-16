@@ -2,17 +2,21 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hackathon/models/expense.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'providers/expense_provider.dart';
-import 'providers/budget_provider.dart';
+import 'providers/budget_provider.dart';  
 import 'providers/theme_provider.dart';
 import 'providers/chat_provider.dart';
 import 'screens/splash_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  // Load environment variables
+  await dotenv.load(fileName: ".env");
   
   // Set preferred orientations
   await SystemChrome. setPreferredOrientations([

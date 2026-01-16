@@ -1,20 +1,27 @@
 ﻿import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import '../models/expense.dart';
 
 class GroqService {
-  static const String _baseUrl = 'https://api.groq.com/openai/v1/chat/completions';
+  late final String _apiKey;
+  late final String _baseUrl;
   
   final Dio _dio;
 
-  GroqService() : _dio = Dio(BaseOptions(
-    baseUrl:  _baseUrl,
-    headers:  {
-      'Authorization': 'Bearer $_apiKey',
-      'Content-Type': 'application/json',
-    },
-    connectTimeout: const Duration(seconds: 30),
-    receiveTimeout:  const Duration(seconds: 60),
-  ));
+  GroqService() : _dio = Dio() {
+    _apiKey = dotenv.env['GROQ_API_KEY'] ?? '';
+    _baseUrl = dotenv.env['GROQ_BASE_URL'] ?? '';
+    
+    _dio.options = BaseOptions(
+      baseUrl: _baseUrl,
+      headers: {
+        'Authorization': 'Bearer $_apiKey',
+        'Content-Type': 'application/json',
+      },
+      connectTimeout: const Duration(seconds: 30),
+      receiveTimeout: const Duration(seconds: 60),
+    );
+  }
 
   String _buildExpenseContext(List<Expense> expenses, double budget, double totalSpent) {
     if (expenses.isEmpty) {
