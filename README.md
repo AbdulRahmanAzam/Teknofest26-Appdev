@@ -33,6 +33,7 @@ A practical mobile application for university students to record, categorize, an
 - `flutter_screenutil` - Responsive UI
 - `google_fonts` - Typography
 ## Project Structure
+```
 lib/
 ├── main.dart
 ├── models/
@@ -48,3 +49,4 @@ lib/
 │   ├── expense_item.dart
 │   ├── pie_chart_widget.dart
 │   └── search_filter_widget.dart
+```
